@@ -1,0 +1,55 @@
+REST ARCH and  RESTFUL API they are core concept every backend developer should know because modern application uses
+this type of communication protocol to communicate between themselves;
+REST stand for representational state transfer; it is the modern communication in modern web using api;\
+
+// student management api
+RESTFUL METHOD 
+method  resources/endpoint;
+GET : /students
+POST : /students
+PATCH: / students/id
+DELETE:/STUDENTS:id
+
+//bad ways of naming an endpoint
+/GETALLUSERS
+/CREATEUSER
+/DELETEAUSER
+
+// route parameter are the additional information nested in a route to query a particular 
+resources or data 
+
+// get all students
+ app.get("/students", (req,res)=>{
+   res.json({message : "get all students"})
+ })
+
+ // post a student data 
+ app.post("/students", (req,res)=>{
+    const {name, age, email} = req.body;
+    console.log(name,age,email)
+   res.json({message : "student data posted"})
+ })
+
+ // route parameter
+//  app.get("/students/:name", (req,res)=>{
+//    const {name} = req.params;  // the method represent the route paramter
+//    res.json({message:`get a student by name ${name} `})
+//  })
+//   app.use((req,res, next)=>{
+//  console.log(req.url)
+//   next()
+//  })
+  // function logger(req,res,next){
+  //   console.log(req.url)
+  //   console.log(req.method)
+  //   next()
+  // }
+  // app.use(logger)
+
+//Authentication in nodejs;
+Authentication is the process of verifying who a user is ;
+
+Authorization:happens after Authentication: authorization  is the   process where you  determines what the  authenticated user is allowed to do 
+on the server/ app example role admin: sub admin user;
+workflow to authenticate a user is 
+register ->save the data to your database -> recheck to login ->verify their data ->grant them access to the system; 
